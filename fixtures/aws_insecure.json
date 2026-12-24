@@ -1,0 +1,333 @@
+[
+  {
+    "id": "arn:aws:s3:::prod-data-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "prod-data-bucket",
+    "region": "us-east-1",
+    "config": {
+      "public_access_block_enabled": false,
+      "encryption_enabled": false,
+      "acl_allows_public": false,
+      "public_policy_allows_wildcard": false
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:s3:::marketing-assets-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "marketing-assets-bucket",
+    "region": "us-west-2",
+    "config": {
+      "public_access_block_enabled": true,
+      "encryption_enabled": false,
+      "acl_allows_public": true,
+      "public_policy_allows_wildcard": false
+    },
+    "tags": {
+      "Department": "marketing"
+    }
+  },
+  {
+    "id": "arn:aws:s3:::public-reports-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "public-reports-bucket",
+    "region": "us-east-1",
+    "config": {
+      "public_access_block_enabled": false,
+      "encryption_enabled": true,
+      "acl_allows_public": false,
+      "public_policy_allows_wildcard": true
+    },
+    "tags": {
+      "Environment": "analytics"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:root",
+    "provider": "aws",
+    "type": "iam_user",
+    "name": "root",
+    "region": "global",
+    "config": {
+      "has_active_access_key": true,
+      "mfa_enabled": false,
+      "has_admin_policy": true
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:iam::123456789012:user/developer-bob",
+    "provider": "aws",
+    "type": "iam_user",
+    "name": "developer-bob",
+    "region": "global",
+    "config": {
+      "has_active_access_key": true,
+      "mfa_enabled": false,
+      "has_admin_policy": true,
+      "password_enabled": true
+    },
+    "tags": {
+      "Team": "engineering"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:user/contractor-alice",
+    "provider": "aws",
+    "type": "iam_user",
+    "name": "contractor-alice",
+    "region": "global",
+    "config": {
+      "has_active_access_key": false,
+      "mfa_enabled": false,
+      "has_admin_policy": true,
+      "password_enabled": true
+    },
+    "tags": {
+      "Type": "external"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:role/lambda-cross-account-role",
+    "provider": "aws",
+    "type": "iam_role",
+    "name": "lambda-cross-account-role",
+    "region": "global",
+    "config": {
+      "trust_wildcard_principal": true
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:iam::123456789012:role/eks-service-role",
+    "provider": "aws",
+    "type": "iam_role",
+    "name": "eks-service-role",
+    "region": "global",
+    "config": {
+      "trust_wildcard_principal": true
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-01ab12cd34ef56",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-web-public",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 22,
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "0.0.0.0/0"
+        },
+        {
+          "protocol": "tcp",
+          "port": 80,
+          "from_port": 80,
+          "to_port": 80,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    "tags": {
+      "Role": "web"
+    }
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-02ab12cd34ef56",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-windows-bastion",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 3389,
+          "from_port": 3389,
+          "to_port": 3389,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-03ab12cd34ef56",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-open-all",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "-1",
+          "port": -1,
+          "from_port": 0,
+          "to_port": 65535,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-04ab12cd34ef56",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-database-insecure",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 3306,
+          "from_port": 3306,
+          "to_port": 3306,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-05ab12cd34ef56",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-postgres-insecure",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 5432,
+          "from_port": 5432,
+          "to_port": 5432,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:rds:us-east-1:123456789012:db:rds-mysql-production",
+    "provider": "aws",
+    "type": "rds_instance",
+    "name": "rds-mysql-production",
+    "region": "us-east-1",
+    "config": {
+      "engine": "mysql",
+      "publicly_accessible": true,
+      "storage_encrypted": false
+    },
+    "tags": {
+      "Env": "prod"
+    }
+  },
+  {
+    "id": "arn:aws:rds:us-east-1:123456789012:db:rds-postgres-analytics",
+    "provider": "aws",
+    "type": "rds_instance",
+    "name": "rds-postgres-analytics",
+    "region": "us-east-1",
+    "config": {
+      "engine": "postgres",
+      "publicly_accessible": false,
+      "storage_encrypted": false
+    },
+    "tags": {
+      "Env": "analytics"
+    }
+  },
+  {
+    "id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/main-cloudtrail",
+    "provider": "aws",
+    "type": "cloudtrail_trail",
+    "name": "main-cloudtrail",
+    "region": "us-east-1",
+    "config": {
+      "is_multi_region_trail": false,
+      "log_file_validation_enabled": false
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0a1b2c3d4e5f00001",
+    "provider": "aws",
+    "type": "ec2_instance",
+    "name": "web-server-public",
+    "region": "us-east-1",
+    "config": {
+      "has_public_ip": true,
+      "security_groups": [
+        "arn:aws:ec2:us-east-1:123456789012:security-group/sg-01ab12cd34ef56"
+      ],
+      "iam_role": "arn:aws:iam::123456789012:role/admin-role"
+    },
+    "tags": {
+      "Role": "web",
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0a1b2c3d4e5f00002",
+    "provider": "aws",
+    "type": "ec2_instance",
+    "name": "app-server-internal",
+    "region": "us-east-1",
+    "config": {
+      "has_public_ip": false,
+      "security_groups": [
+        "arn:aws:ec2:us-east-1:123456789012:security-group/sg-03ab12cd34ef56"
+      ],
+      "iam_role": "arn:aws:iam::123456789012:role/lambda-cross-account-role"
+    },
+    "tags": {
+      "Role": "app",
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:role/admin-role",
+    "provider": "aws",
+    "type": "iam_role",
+    "name": "admin-role",
+    "region": "global",
+    "config": {
+      "trust_wildcard_principal": false,
+      "has_admin_policy": true,
+      "accessible_resources": [
+        "arn:aws:s3:::customer-data-bucket",
+        "arn:aws:rds:us-east-1:123456789012:db:rds-mysql-production"
+      ]
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:s3:::customer-data-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "customer-data-bucket",
+    "region": "us-east-1",
+    "config": {
+      "public_access_block_enabled": true,
+      "encryption_enabled": true,
+      "acl_allows_public": false,
+      "public_policy_allows_wildcard": false
+    },
+    "tags": {
+      "DataClassification": "confidential",
+      "Environment": "production",
+      "data": "customer-pii"
+    }
+  }
+]

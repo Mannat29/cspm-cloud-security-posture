@@ -1,0 +1,19 @@
+id: azure-storage-secure-transfer-disabled
+title: Storage Account Secure Transfer Required Disabled
+category: weak controls
+severity: HIGH
+cis_id: '3.1'
+resource_type: storage_account
+condition: not config.get('enable_https_traffic_only', True)
+remediation_text: Enable 'Secure transfer required' for the storage account to ensure HTTPS-only traffic.
+aws_cli_fix: ''
+azure_cli_fix: az storage account update --name <storage_account_name> --resource-group <resource_group> --https-only true
+terraform_fix: "resource \"azurerm_storage_account\" \"example\" {\n  enable_https_traffic_only = true\n}\n"
+plain_title: Storage account allows unencrypted HTTP connections
+what_is_wrong: Secure transfer (HTTPS) is not required for requests to this storage account.
+why_it_matters: Data in transit can be intercepted by attackers via unencrypted HTTP connections.
+fix_steps:
+- Open the Azure portal and select Storage accounts.
+- Select your storage account and go to Configuration.
+- Enable Secure transfer required.
+- Click Save.

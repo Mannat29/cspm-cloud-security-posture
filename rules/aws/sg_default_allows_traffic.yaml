@@ -1,0 +1,21 @@
+id: sg-default-allows-traffic
+title: Default Security Group Allows Inbound or Outbound Traffic
+category: insecure network
+severity: HIGH
+cis_id: "4.3"
+resource_type: security_group
+condition: bool(config.get('is_default_sg') is True and (bool(config.get('ingress_rules')) or bool(config.get('egress_rules'))))
+remediation_text: Restrict all inbound and outbound traffic in the default security group of every VPC.
+aws_cli_fix: aws ec2 revoke-security-group-ingress --group-id <default-sg-id> --protocol all --cidr 0.0.0.0/0
+terraform_fix: |
+  resource "aws_default_security_group" "default" {
+    vpc_id = aws_vpc.main.id
+  }
+plain_title: Default security group has open rules
+what_is_wrong: The default security group has rules allowing network traffic instead of restricting all traffic.
+why_it_matters: New resources launched without an explicit security group inherit the default group and may become exposed.
+fix_steps:
+- Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+- Under Network & Security, click Security Groups.
+- Select the security group named default.
+- Remove all rules under both Inbound rules and Outbound rules tabs so no traffic is allowed.

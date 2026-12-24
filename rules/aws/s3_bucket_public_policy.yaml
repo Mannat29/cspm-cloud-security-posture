@@ -1,0 +1,18 @@
+id: s3-bucket-public-policy
+title: S3 Bucket Policy Allows Wildcard Principal Access
+category: exposed resources
+severity: CRITICAL
+cis_id: 2.1.2
+resource_type: s3_bucket
+condition: bool(config.get('public_policy_allows_wildcard', False))
+remediation_text: Restrict bucket policy to authorized IAM principals and remove wildcard principal access.
+aws_cli_fix: aws s3api delete-bucket-policy --bucket <bucket-name>
+terraform_fix: "resource \"aws_s3_bucket_policy\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Sid = \"EnforceSSL\"\n      Effect = \"Deny\"\n      Principal = \"*\"\n      Action = \"s3:*\"\n      Resource = \"${aws_s3_bucket.example.arn}/*\"\n      Condition = { Bool = { \"aws:SecureTransport\" = \"false\" } }\n    }]\n  })\n}\n"
+plain_title: S3 bucket policy allows public data access
+what_is_wrong: The bucket policy explicitly grants permissions to anonymous or wildcard principals.
+why_it_matters: Confidential company files and backups stored in this bucket can be downloaded by anyone.
+fix_steps:
+- Open the Amazon S3 console and choose your bucket.
+- Select the Permissions tab and scroll to Bucket policy.
+- 'Click Edit and remove all statements containing Principal: ''*''.'
+- Save the policy and verify no anonymous access remains.

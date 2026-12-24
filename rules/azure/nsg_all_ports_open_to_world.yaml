@@ -1,0 +1,19 @@
+id: azure-nsg-all-ports-open-to-world
+title: Network Security Group Ingress Allows All Ports From Internet
+category: insecure network
+severity: CRITICAL
+cis_id: '6.3'
+resource_type: network_security_group
+condition: any(r.get('access') == 'Allow' and r.get('direction') == 'Inbound' and (r.get('destination_port') == '*' or r.get('destination_port_range') in ('*', '0-65535')) and r.get('source_address_prefix') in ('*', '0.0.0.0/0', 'Internet') for r in config.get('security_rules', []))
+remediation_text: Disallow inbound rules allowing all ports (*) from the Internet in Network Security Groups.
+aws_cli_fix: ''
+azure_cli_fix: az network nsg rule delete --name <rule_name> --nsg-name <nsg_name> --resource-group <resource_group>
+terraform_fix: "resource \"azurerm_network_security_rule\" \"deny_all\" {\n  name                        = \"DenyAllInbound\"\n  priority                    = 4096\n  direction                   = \"Inbound\"\n  access                      = \"Deny\"\n  protocol                    = \"*\"\n  source_port_range           = \"*\"\n  destination_port_range      = \"*\"\n  source_address_prefix       = \"*\"\n  destination_address_prefix  = \"*\"\n  resource_group_name         = \"rg-example\"\n  network_security_group_name = \"nsg-example\"\n}\n"
+plain_title: Network security group allows all internet traffic
+what_is_wrong: A network security group rule allows unrestricted inbound access on all ports from the internet.
+why_it_matters: All servers attached to this security group are directly exposed to internet attacks.
+fix_steps:
+- Open the Azure portal and go to Network security groups.
+- Select the security group and open Inbound security rules.
+- Click on the rule allowing all ports from Any or Internet.
+- Click Delete and confirm removal.

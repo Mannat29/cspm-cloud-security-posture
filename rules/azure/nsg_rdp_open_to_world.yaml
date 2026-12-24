@@ -1,0 +1,19 @@
+id: azure-nsg-rdp-open-to-world
+title: Network Security Group Ingress Allows RDP From Internet
+category: insecure network
+severity: HIGH
+cis_id: '6.2'
+resource_type: network_security_group
+condition: any(r.get('access') == 'Allow' and r.get('direction') == 'Inbound' and (r.get('destination_port') == 3389 or r.get('destination_port_range') == '3389') and r.get('source_address_prefix') in ('*', '0.0.0.0/0', 'Internet') for r in config.get('security_rules', []))
+remediation_text: Restrict inbound RDP access (port 3389) to specific authorized IPs in Network Security Groups.
+aws_cli_fix: ''
+azure_cli_fix: az network nsg rule delete --name <rule_name> --nsg-name <nsg_name> --resource-group <resource_group>
+terraform_fix: "resource \"azurerm_network_security_rule\" \"rdp\" {\n  name                        = \"RDP\"\n  priority                    = 1002\n  direction                   = \"Inbound\"\n  access                      = \"Deny\"\n  protocol                    = \"Tcp\"\n  source_port_range           = \"*\"\n  destination_port_range      = \"3389\"\n  source_address_prefix       = \"*\"\n  destination_address_prefix  = \"*\"\n  resource_group_name         = \"rg-example\"\n  network_security_group_name = \"nsg-example\"\n}\n"
+plain_title: Remote Desktop port exposed to the internet
+what_is_wrong: Inbound RDP port 3389 is reachable from the internet without restrictions.
+why_it_matters: Exposed RDP allows attackers to attempt remote server compromise and ransomware deployment.
+fix_steps:
+- Open the Azure portal and navigate to Network security groups.
+- Select your security group and choose Inbound security rules.
+- Select the rule for port 3389.
+- Change the source to your corporate IP range or use Azure Bastion instead.

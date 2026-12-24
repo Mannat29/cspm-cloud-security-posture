@@ -1,0 +1,19 @@
+id: azure-storage-minimum-tls-version
+title: Storage Account Not Using Minimum TLS Version 1.2
+category: weak controls
+severity: HIGH
+cis_id: '3.8'
+resource_type: storage_account
+condition: config.get('minimum_tls_version') != 'TLS1_2'
+remediation_text: Set the minimum TLS version to TLS 1.2 on all Azure Storage Accounts.
+aws_cli_fix: ''
+azure_cli_fix: az storage account update --name <storage_account_name> --resource-group <resource_group> --min-tls-version TLS1_2
+terraform_fix: "resource \"azurerm_storage_account\" \"example\" {\n  min_tls_version = \"TLS1_2\"\n}\n"
+plain_title: Storage account allows outdated TLS protocols
+what_is_wrong: The storage account accepts connections using TLS 1.0 or 1.1.
+why_it_matters: Legacy TLS protocols have known weaknesses enabling network eavesdropping on data in transit.
+fix_steps:
+- Open the Azure portal and navigate to Storage accounts.
+- Select your storage account and click Configuration under Settings.
+- Set Minimum TLS version to TLS 1.2.
+- Click Save at the top.

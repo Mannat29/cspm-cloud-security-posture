@@ -1,0 +1,19 @@
+id: azure-storage-soft-delete-disabled
+title: Storage Account Blob Soft Delete Disabled
+category: weak controls
+severity: MEDIUM
+cis_id: '3.6'
+resource_type: storage_account
+condition: not config.get('blob_soft_delete_enabled', False)
+remediation_text: Enable blob soft delete retention policy for Azure Storage Accounts to protect against accidental deletion.
+aws_cli_fix: ''
+azure_cli_fix: az storage blob service-properties delete-policy update --account-name <storage_account_name> --enable true --days-retained 7
+terraform_fix: "resource \"azurerm_storage_account\" \"example\" {\n  blob_properties {\n    delete_retention_policy {\n      days = 7\n    }\n  }\n}\n"
+plain_title: Storage account soft delete is disabled
+what_is_wrong: Soft delete protection is not enabled for blobs in this storage account.
+why_it_matters: Accidentally or maliciously deleted files cannot be recovered without this safeguard.
+fix_steps:
+- Open the Azure portal and select Storage accounts.
+- Select the storage account and open Data protection.
+- Enable soft delete for blobs with a retention period of at least 7 days.
+- Click Save.

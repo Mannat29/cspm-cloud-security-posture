@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files (keep the example)
+.env
+.env.*
+*.env
+!.env.example
+
+# Credentials & secrets
+.aws/
+credentials
+*.pem
+*.key
+
+# Terraform state and variables
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Exports (root folder only, so cspm/reports/ source code is kept)
+*.csv
+*.pdf
+/reports/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

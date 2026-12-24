@@ -1,0 +1,25 @@
+id: cloudtrail-not-enabled
+title: CloudTrail is not enabled
+plain_title: CloudTrail activity logging is turned off
+what_is_wrong: There are no active CloudTrail trails logging actions in this AWS account.
+why_it_matters: Without activity logs, security incidents and unauthorized changes cannot be tracked or investigated.
+category: weak controls
+severity: CRITICAL
+cis_id: "3.1"
+resource_type: aws_account
+condition: "bool(config.get('trail_count', 1) == 0) or config.get('is_enabled') is False"
+remediation_text: Ensure CloudTrail is enabled across all regions to record AWS management events.
+fix_steps: |
+  1. Open the CloudTrail console at https://console.aws.amazon.com/cloudtrail/.
+  2. Choose Trails from the left navigation pane and click Create trail.
+  3. Enter a trail name, choose Create new S3 bucket, and enable Multi-region trail.
+  4. Click Next, select management events, and click Create trail.
+aws_cli_fix: aws cloudtrail create-trail --name <trail-name> --s3-bucket-name <bucket-name> --is-multi-region-trail
+terraform_fix: |
+  resource "aws_cloudtrail" "main" {
+    name                          = "main-audit-trail"
+    s3_bucket_name                = aws_s3_bucket.audit_logs.id
+    include_global_service_events = true
+    is_multi_region_trail         = true
+    enable_log_file_validation    = true
+  }

@@ -1,0 +1,18 @@
+id: sg-db-open-to-world
+title: Security Group Allows Ingress Database Port From 0.0.0.0/0
+category: insecure network
+severity: HIGH
+cis_id: '5.4'
+resource_type: security_group
+condition: any(r.get('port') in [3306, 5432, 1433, 1521, 27017] and r.get('cidr') == '0.0.0.0/0' for r in config.get('ingress_rules', []))
+remediation_text: Restrict database port ingress to trusted application subnets or security groups.
+aws_cli_fix: aws ec2 revoke-security-group-ingress --group-id <sg-id> --protocol tcp --port 3306 --cidr 0.0.0.0/0
+terraform_fix: "resource \"aws_security_group_rule\" \"db\" {\n  type                     = \"ingress\"\n  from_port                = 3306\n  to_port                  = 3306\n  protocol                 = \"tcp\"\n  source_security_group_id = aws_security_group.app.id\n  security_group_id        = aws_security_group.db.id\n}\n"
+plain_title: Security group exposes database port to internet
+what_is_wrong: A database port such as MySQL or PostgreSQL is open to the entire internet.
+why_it_matters: Attackers can attempt password guessing and exploit database vulnerabilities to steal data.
+fix_steps:
+- Open the Amazon EC2 console and select Security Groups.
+- Select the security group and open the Inbound rules tab.
+- Click Edit inbound rules and locate the database port rule.
+- Change the source from 0.0.0.0/0 to your application security group ID and click Save rules.

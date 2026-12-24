@@ -1,0 +1,20 @@
+id: iam-root-access-key
+title: Root account has active access keys
+plain_title: Root account has active access keys
+what_is_wrong: The AWS root account has programmatic access keys configured.
+why_it_matters: Root keys have unrestricted power and if leaked can lead to total account takeover.
+category: excessive IAM
+severity: CRITICAL
+cis_id: '1.4'
+resource_type: iam_user
+condition: name == 'root' and bool(config.get('has_active_access_key', False))
+remediation_text: Delete all access keys associated with the AWS root user account.
+fix_steps:
+- Sign in to the AWS Console as the root user.
+- Click your account name at top right and choose Security credentials.
+- Under Access keys, find the active key and click Actions > Deactivate.
+- Confirm deactivation, then click Actions > Delete to remove the key permanently.
+aws_cli_fix: aws iam delete-access-key --user-name root --access-key-id <key-id>
+terraform_fix: '# Root user credentials should not be managed via Terraform and access keys must be deleted via AWS Console.
+
+  '

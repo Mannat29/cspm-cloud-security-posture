@@ -1,0 +1,18 @@
+id: cloudtrail-log-validation-disabled
+title: CloudTrail Log File Validation Is Disabled
+category: weak controls
+severity: MEDIUM
+cis_id: '3.2'
+resource_type: cloudtrail_trail
+condition: not config.get('log_file_validation_enabled', False)
+remediation_text: Enable log file integrity validation on CloudTrail.
+aws_cli_fix: aws cloudtrail update-trail --name <trail-name> --enable-log-file-validation
+terraform_fix: "resource \"aws_cloudtrail\" \"example\" {\n  enable_log_file_validation = true\n}\n"
+plain_title: CloudTrail log file validation is turned off
+what_is_wrong: Log file integrity validation is not enabled on this CloudTrail trail.
+why_it_matters: Attackers could tamper with or delete audit logs without detection.
+fix_steps:
+- Open the CloudTrail console and choose Trails.
+- Select the trail and click Edit in the General details section.
+- Under Additional settings, check Enable log file validation.
+- Click Save changes.

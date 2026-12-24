@@ -1,0 +1,24 @@
+id: vpc-flow-logs-disabled
+title: VPC Flow Logs Disabled
+category: weak controls
+severity: MEDIUM
+cis_id: "3.9"
+resource_type: vpc
+condition: bool(config.get('flow_logs_enabled') is False)
+remediation_text: Enable VPC flow logging to capture network traffic metadata.
+aws_cli_fix: aws ec2 create-flow-logs --resource-type VPC --resource-ids <vpc-id> --traffic-type ALL --log-destination-type cloud-watch-logs --log-group-name <log-group>
+terraform_fix: |
+  resource "aws_flow_log" "main" {
+    iam_role_arn    = aws_iam_role.flow_log_role.arn
+    log_destination = aws_cloudwatch_log_group.flow_log.arn
+    traffic_type    = "ALL"
+    vpc_id          = aws_vpc.main.id
+  }
+plain_title: VPC network traffic logging is turned off
+what_is_wrong: VPC network traffic flow logging is not enabled to capture IP traffic.
+why_it_matters: Without flow logs, network intrusions and unauthorized data transfers cannot be audited or investigated.
+fix_steps:
+- Open the Amazon VPC console at https://console.aws.amazon.com/vpc/.
+- In the navigation pane, choose Your VPCs.
+- Select the VPC, click the Flow logs tab, and click Create flow log.
+- Choose destination CloudWatch Logs or S3 and click Create flow log.

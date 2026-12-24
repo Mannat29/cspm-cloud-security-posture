@@ -1,0 +1,18 @@
+id: iam-role-wildcard-principal
+title: IAM Role Trust Policy Allows Wildcard Principal
+category: excessive IAM
+severity: HIGH
+cis_id: '1.20'
+resource_type: iam_role
+condition: bool(config.get('trust_wildcard_principal', False))
+remediation_text: Restrict role trust policy Principal to explicit trusted account ARNs or AWS services.
+aws_cli_fix: aws iam update-assume-role-policy --role-name <role-name> --policy-document file://trust-policy.json
+terraform_fix: "data \"aws_iam_policy_document\" \"assume_role\" {\n  statement {\n    actions = [\"sts:AssumeRole\"]\n    principals {\n      type        = \"AWS\"\n      identifiers = [\"arn:aws:iam::123456789012:root\"]\n    }\n  }\n}\n"
+plain_title: IAM role trust policy allows anyone access
+what_is_wrong: The role trust policy specifies a wildcard principal allowing anyone to assume the role.
+why_it_matters: External unauthorized AWS accounts can assume this role and access your internal systems.
+fix_steps:
+- Open the IAM console and choose Roles.
+- Select the role and open the Trust relationships tab.
+- Click Edit trust policy.
+- 'Replace Principal: ''*'' with specific AWS account IDs or service principals and save.'

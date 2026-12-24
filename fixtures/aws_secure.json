@@ -1,0 +1,149 @@
+[
+  {
+    "id": "arn:aws:s3:::secure-data-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "secure-data-bucket",
+    "region": "us-east-1",
+    "config": {
+      "public_access_block_enabled": true,
+      "encryption_enabled": true,
+      "acl_allows_public": false,
+      "public_policy_allows_wildcard": false
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:s3:::secure-logs-bucket",
+    "provider": "aws",
+    "type": "s3_bucket",
+    "name": "secure-logs-bucket",
+    "region": "us-west-2",
+    "config": {
+      "public_access_block_enabled": true,
+      "encryption_enabled": true,
+      "acl_allows_public": false,
+      "public_policy_allows_wildcard": false
+    },
+    "tags": {
+      "Environment": "logging"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:root",
+    "provider": "aws",
+    "type": "iam_user",
+    "name": "root",
+    "region": "global",
+    "config": {
+      "has_active_access_key": false,
+      "mfa_enabled": true,
+      "has_admin_policy": false
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:iam::123456789012:user/developer-bob",
+    "provider": "aws",
+    "type": "iam_user",
+    "name": "developer-bob",
+    "region": "global",
+    "config": {
+      "has_active_access_key": true,
+      "mfa_enabled": true,
+      "has_admin_policy": false
+    },
+    "tags": {
+      "Team": "engineering"
+    }
+  },
+  {
+    "id": "arn:aws:iam::123456789012:role/secure-app-role",
+    "provider": "aws",
+    "type": "iam_role",
+    "name": "secure-app-role",
+    "region": "global",
+    "config": {
+      "trust_wildcard_principal": false
+    },
+    "tags": {}
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-secure-web",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-secure-web",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 443,
+          "from_port": 443,
+          "to_port": 443,
+          "cidr": "0.0.0.0/0"
+        },
+        {
+          "protocol": "tcp",
+          "port": 22,
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "10.0.0.0/16"
+        }
+      ]
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-secure-db",
+    "provider": "aws",
+    "type": "security_group",
+    "name": "sg-secure-db",
+    "region": "us-east-1",
+    "config": {
+      "ingress_rules": [
+        {
+          "protocol": "tcp",
+          "port": 5432,
+          "from_port": 5432,
+          "to_port": 5432,
+          "cidr": "10.0.1.0/24"
+        }
+      ]
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:rds:us-east-1:123456789012:db:rds-postgres-prod",
+    "provider": "aws",
+    "type": "rds_instance",
+    "name": "rds-postgres-prod",
+    "region": "us-east-1",
+    "config": {
+      "engine": "postgres",
+      "publicly_accessible": false,
+      "storage_encrypted": true
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/secure-cloudtrail",
+    "provider": "aws",
+    "type": "cloudtrail_trail",
+    "name": "secure-cloudtrail",
+    "region": "us-east-1",
+    "config": {
+      "is_multi_region_trail": true,
+      "log_file_validation_enabled": true
+    },
+    "tags": {}
+  }
+]

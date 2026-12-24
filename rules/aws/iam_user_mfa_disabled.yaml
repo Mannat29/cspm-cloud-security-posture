@@ -1,0 +1,18 @@
+id: iam-user-mfa-disabled
+title: IAM User Console Access Enabled Without MFA
+plain_title: Console user is missing two-factor login
+what_is_wrong: An IAM user has console password access enabled without requiring multi-factor authentication.
+why_it_matters: If an employee password is stolen or phished, attackers can log in directly to your AWS environment.
+category: excessive IAM
+severity: HIGH
+cis_id: '1.5'
+resource_type: iam_user
+condition: name != 'root' and bool(config.get('password_enabled', False)) and not config.get('mfa_enabled', False)
+remediation_text: Enable Multi-Factor Authentication (MFA) for the IAM console user.
+fix_steps:
+- Open the IAM console and choose Users.
+- Click the user name and select the Security credentials tab.
+- In the Multi-factor authentication section, click Assign MFA device.
+- Choose an authenticator app or hardware token and complete the setup wizard.
+aws_cli_fix: aws iam enable-mfa-device --user-name <username> --serial-number <mfa-serial> --authentication-code1 <code> --authentication-code2 <code>
+terraform_fix: "# Enforce MFA policy requirement for IAM users\nresource \"aws_iam_policy\" \"enforce_mfa\" {\n  name = \"EnforceMFA\"\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Sid       = \"BlockMostAccessUnlessSignedInWithMFA\"\n      Effect    = \"Deny\"\n      NotAction = [\"iam:CreateVirtualMFADevice\", \"iam:EnableMFADevice\", \"iam:GetUser\"]\n      Resource  = \"*\"\n      Condition = { BoolIfExists = { \"aws:MultiFactorAuthPresent\" = \"false\" } }\n    }]\n  })\n}\n"

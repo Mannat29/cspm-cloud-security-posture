@@ -1,0 +1,20 @@
+id: guardduty-not-enabled
+title: Amazon GuardDuty Not Enabled
+category: weak controls
+severity: HIGH
+cis_id: "2.1.1"
+resource_type: aws_account
+condition: bool(config.get('guardduty_enabled') is False)
+remediation_text: Enable Amazon GuardDuty threat detection in this region.
+aws_cli_fix: aws guardduty create-detector --enable
+terraform_fix: |
+  resource "aws_guardduty_detector" "primary" {
+    enable = true
+  }
+plain_title: GuardDuty threat detection is turned off
+what_is_wrong: Amazon GuardDuty intelligent threat monitoring is not activated in this region.
+why_it_matters: Without GuardDuty, compromised credentials, crypto-mining, and port scans are not automatically detected.
+fix_steps:
+- Open the Amazon GuardDuty console at https://console.aws.amazon.com/guardduty/.
+- Click Get Started.
+- Click Enable GuardDuty to activate intelligent threat monitoring.

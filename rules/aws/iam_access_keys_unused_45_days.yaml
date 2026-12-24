@@ -1,0 +1,22 @@
+id: iam-access-keys-unused-45-days
+title: IAM User Access Keys Unused for 45+ Days
+category: weak controls
+severity: MEDIUM
+cis_id: "1.13"
+resource_type: iam_user
+condition: bool(config.get('has_keys_unused_45_days') is True)
+remediation_text: Deactivate or remove access keys that have not been used in 45 or more days.
+aws_cli_fix: aws iam update-access-key --user-name <username> --access-key-id <key-id> --status Inactive
+terraform_fix: |
+  resource "aws_iam_access_key" "user_key" {
+    user   = aws_iam_user.app_user.name
+    status = "Inactive"
+  }
+plain_title: Access keys inactive for 45+ days
+what_is_wrong: One or more active access keys for this IAM user have not been used in 45 days or more.
+why_it_matters: Unused credentials enlarge the attack surface and can be abused without immediate operational impact detection.
+fix_steps:
+- Open the IAM console at https://console.aws.amazon.com/iam/.
+- Choose Users and click the affected user.
+- Under Security credentials, inspect the Last used date for all access keys.
+- Deactivate or delete keys that show no activity for 45+ days.

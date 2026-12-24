@@ -1,0 +1,18 @@
+id: iam-policy-service-wildcard
+title: IAM Policy Allows Service-Wide Wildcard Actions on All Resources
+plain_title: IAM policy grants wildcard service permissions
+what_is_wrong: An attached policy allows full wildcard actions on all resources across a service.
+why_it_matters: Broad wildcard access allows unintended data access and privilege escalation.
+category: excessive IAM
+severity: HIGH
+cis_id: '1.16'
+resource_type: iam_user
+condition: name != 'root' and bool(config.get('has_service_wildcard_policy', False))
+remediation_text: Restrict IAM policies by replacing service-wide wildcard actions (e.g. s3:*, ec2:*) on Resource * with least-privilege actions.
+fix_steps:
+- Open the IAM console and click Policies.
+- Select the policy and choose Edit.
+- Replace wildcard actions like s3:* or ec2:* with specific required actions.
+- 'Narrow Resource: ''*'' to specific resource ARNs and save changes.'
+aws_cli_fix: aws iam create-policy-version --policy-arn <policy-arn> --policy-document file://least-privilege.json --set-as-default
+terraform_fix: "data \"aws_iam_policy_document\" \"least_privilege\" {\n  statement {\n    actions   = [\"s3:GetObject\", \"s3:PutObject\"]\n    resources = [\"arn:aws:s3:::my-bucket/*\"]\n  }\n}\n"

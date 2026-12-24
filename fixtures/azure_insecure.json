@@ -1,0 +1,163 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-insecure/providers/Microsoft.Storage/storageAccounts/insecurestorage1",
+    "provider": "azure",
+    "type": "storage_account",
+    "name": "insecurestorage1",
+    "region": "eastus",
+    "config": {
+      "enable_https_traffic_only": false,
+      "minimum_tls_version": "TLS1_0",
+      "allow_blob_public_access": true,
+      "blob_soft_delete_enabled": false
+    },
+    "tags": {
+      "Environment": "production",
+      "Exposure": "public"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-insecure/providers/Microsoft.Storage/storageAccounts/insecurestorage2",
+    "provider": "azure",
+    "type": "storage_account",
+    "name": "insecurestorage2",
+    "region": "westeurope",
+    "config": {
+      "enable_https_traffic_only": true,
+      "minimum_tls_version": "TLS1_1",
+      "allow_blob_public_access": false,
+      "blob_soft_delete_enabled": false
+    },
+    "tags": {
+      "Environment": "staging"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-secure/providers/Microsoft.Storage/storageAccounts/securestorage1",
+    "provider": "azure",
+    "type": "storage_account",
+    "name": "securestorage1",
+    "region": "eastus",
+    "config": {
+      "enable_https_traffic_only": true,
+      "minimum_tls_version": "TLS1_2",
+      "allow_blob_public_access": false,
+      "blob_soft_delete_enabled": true
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-insecure/providers/Microsoft.Network/networkSecurityGroups/insecure-nsg-1",
+    "provider": "azure",
+    "type": "network_security_group",
+    "name": "insecure-nsg-1",
+    "region": "eastus",
+    "config": {
+      "security_rules": [
+        {
+          "name": "AllowSSH",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "destination_port": 22,
+          "destination_port_range": "22",
+          "source_address_prefix": "*"
+        },
+        {
+          "name": "AllowRDP",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "destination_port": 3389,
+          "destination_port_range": "3389",
+          "source_address_prefix": "0.0.0.0/0"
+        },
+        {
+          "name": "AllowAllInbound",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "destination_port": "*",
+          "destination_port_range": "*",
+          "source_address_prefix": "Internet"
+        }
+      ]
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-secure/providers/Microsoft.Network/networkSecurityGroups/secure-nsg-1",
+    "provider": "azure",
+    "type": "network_security_group",
+    "name": "secure-nsg-1",
+    "region": "eastus",
+    "config": {
+      "security_rules": [
+        {
+          "name": "AllowHTTPSInternal",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "destination_port": 443,
+          "destination_port_range": "443",
+          "source_address_prefix": "10.0.0.0/16"
+        }
+      ]
+    },
+    "tags": {
+      "Environment": "production"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/ra-excessive-owner-1",
+    "provider": "azure",
+    "type": "role_assignment",
+    "name": "ra-excessive-owner-1",
+    "region": "global",
+    "config": {
+      "role_definition_name": "Owner",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "scope_type": "subscription",
+      "principal_id": "guest-user-uuid",
+      "principal_type": "Guest",
+      "is_excessive": true
+    },
+    "tags": {}
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/ra-reader-sub-1",
+    "provider": "azure",
+    "type": "role_assignment",
+    "name": "ra-reader-sub-1",
+    "region": "global",
+    "config": {
+      "role_definition_name": "Reader",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "scope_type": "subscription",
+      "principal_id": "auditor-uuid",
+      "principal_type": "User",
+      "is_excessive": false
+    },
+    "tags": {}
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-secure/providers/Microsoft.Authorization/roleAssignments/ra-owner-rg-1",
+    "provider": "azure",
+    "type": "role_assignment",
+    "name": "ra-owner-rg-1",
+    "region": "global",
+    "config": {
+      "role_definition_name": "Owner",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-secure",
+      "scope_type": "resource_group",
+      "principal_id": "admin-uuid",
+      "principal_type": "User",
+      "is_excessive": false
+    },
+    "tags": {}
+  }
+]

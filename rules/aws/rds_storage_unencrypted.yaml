@@ -1,0 +1,18 @@
+id: rds-storage-unencrypted
+title: RDS DB Instance Storage Encryption Not Enabled
+category: weak controls
+severity: HIGH
+cis_id: 2.3.2
+resource_type: rds_instance
+condition: not config.get('storage_encrypted', False)
+remediation_text: Enable encryption at rest for RDS database instances.
+aws_cli_fix: aws rds copy-db-snapshot --source-db-snapshot-identifier <snapshot-id> --target-db-snapshot-identifier <encrypted-snapshot-id> --kms-key-id <kms-key-arn>
+terraform_fix: "resource \"aws_db_instance\" \"example\" {\n  storage_encrypted = true\n  kms_key_id        = aws_kms_key.rds.arn\n}\n"
+plain_title: Database storage is not encrypted at rest
+what_is_wrong: The database volume does not have server-side encryption enabled.
+why_it_matters: Unencrypted data at rest fails compliance standards and risks exposure if storage media is stolen.
+fix_steps:
+- Take a snapshot of the current database from the RDS console.
+- Select the snapshot and copy it with encryption enabled using an AWS KMS key.
+- Restore from the encrypted snapshot as a new database instance.
+- Update application connection strings and decommission the old instance.

@@ -1,0 +1,19 @@
+id: azure-nsg-ssh-open-to-world
+title: Network Security Group Ingress Allows SSH From Internet
+category: insecure network
+severity: HIGH
+cis_id: '6.1'
+resource_type: network_security_group
+condition: any(r.get('access') == 'Allow' and r.get('direction') == 'Inbound' and (r.get('destination_port') == 22 or r.get('destination_port_range') == '22') and r.get('source_address_prefix') in ('*', '0.0.0.0/0', 'Internet') for r in config.get('security_rules', []))
+remediation_text: Restrict inbound SSH access (port 22) to specific trusted IP ranges in Network Security Groups.
+aws_cli_fix: ''
+azure_cli_fix: az network nsg rule delete --name <rule_name> --nsg-name <nsg_name> --resource-group <resource_group>
+terraform_fix: "resource \"azurerm_network_security_rule\" \"ssh\" {\n  name                        = \"SSH\"\n  priority                    = 1001\n  direction                   = \"Inbound\"\n  access                      = \"Deny\"\n  protocol                    = \"Tcp\"\n  source_port_range           = \"*\"\n  destination_port_range      = \"22\"\n  source_address_prefix       = \"*\"\n  destination_address_prefix  = \"*\"\n  resource_group_name         = \"rg-example\"\n  network_security_group_name = \"nsg-example\"\n}\n"
+plain_title: SSH remote server access open to internet
+what_is_wrong: Inbound SSH port 22 is reachable from the internet.
+why_it_matters: Exposed SSH ports are targeted by continuous automated brute force attacks.
+fix_steps:
+- Open the Azure portal and navigate to Network security groups.
+- Select your security group and choose Inbound security rules.
+- Select the rule for port 22.
+- Restrict the source to authorized IP addresses or use Azure Bastion.

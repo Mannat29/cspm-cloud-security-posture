@@ -1,0 +1,18 @@
+id: cloudtrail-multi-region-disabled
+title: CloudTrail Is Not Enabled Across All Regions
+category: weak controls
+severity: MEDIUM
+cis_id: '3.1'
+resource_type: cloudtrail_trail
+condition: not config.get('is_multi_region_trail', False)
+remediation_text: Configure CloudTrail to log management events across all AWS regions.
+aws_cli_fix: aws cloudtrail update-trail --name <trail-name> --is-multi-region-trail
+terraform_fix: "resource \"aws_cloudtrail\" \"example\" {\n  is_multi_region_trail = true\n}\n"
+plain_title: CloudTrail only records activity in one region
+what_is_wrong: This CloudTrail trail records events only in its home region, not all regions.
+why_it_matters: Unauthorized activity in other AWS regions will go unrecorded and unnoticed.
+fix_steps:
+- Open the CloudTrail console and select Trails.
+- Choose the trail and click Edit in General details.
+- Enable the toggle for Multi-region trail.
+- Click Save changes.

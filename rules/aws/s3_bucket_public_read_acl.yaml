@@ -1,0 +1,18 @@
+id: s3-bucket-public-read-acl
+title: S3 Bucket ACL Grants Public Access
+category: exposed resources
+severity: HIGH
+cis_id: 2.1.1
+resource_type: s3_bucket
+condition: bool(config.get('acl_allows_public', False))
+remediation_text: Remove public read permissions from bucket ACL.
+aws_cli_fix: aws s3api put-bucket-acl --bucket <bucket-name> --acl private
+terraform_fix: "resource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n"
+plain_title: S3 bucket grants public read access via ACL
+what_is_wrong: The bucket Access Control List grants read permissions to everyone or all authenticated users.
+why_it_matters: Anyone on the internet can browse and download files stored in this bucket.
+fix_steps:
+- Open the Amazon S3 console and click your bucket.
+- Go to the Permissions tab and scroll to Access control list.
+- Click Edit and remove Read and List permissions for Everyone (public access).
+- Check the confirmation box and click Save changes.

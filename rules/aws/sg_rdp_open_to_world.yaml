@@ -1,0 +1,18 @@
+id: sg-rdp-open-to-world
+title: Security Group Allows Ingress RDP From 0.0.0.0/0
+category: insecure network
+severity: HIGH
+cis_id: '5.3'
+resource_type: security_group
+condition: any(r.get('port') == 3389 and r.get('cidr') == '0.0.0.0/0' for r in config.get('ingress_rules', []))
+remediation_text: Restrict ingress RDP (port 3389) to specific authorized IP ranges.
+aws_cli_fix: aws ec2 revoke-security-group-ingress --group-id <sg-id> --protocol tcp --port 3389 --cidr 0.0.0.0/0
+terraform_fix: "resource \"aws_security_group_rule\" \"rdp\" {\n  type              = \"ingress\"\n  from_port         = 3389\n  to_port           = 3389\n  protocol          = \"tcp\"\n  cidr_blocks       = [\"10.0.0.0/16\"]\n  security_group_id = aws_security_group.example.id\n}\n"
+plain_title: Windows Remote Desktop port open to internet
+what_is_wrong: Inbound RDP port 3389 is open to 0.0.0.0/0 without any network restriction.
+why_it_matters: Publicly accessible RDP is a primary entry point for ransomware attacks and brute force intrusions.
+fix_steps:
+- Open the Amazon EC2 console and select Security Groups.
+- Choose the security group and click the Inbound rules tab.
+- Click Edit inbound rules and locate the port 3389 rule.
+- Change the source to your office IP or corporate VPN CIDR and click Save rules.

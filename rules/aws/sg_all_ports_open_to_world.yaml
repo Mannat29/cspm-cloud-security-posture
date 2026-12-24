@@ -1,0 +1,18 @@
+id: sg-all-ports-open-to-world
+title: Security Group Allows Ingress On All Ports From 0.0.0.0/0
+category: insecure network
+severity: CRITICAL
+cis_id: '5.1'
+resource_type: security_group
+condition: any((r.get('port') == -1 or (r.get('from_port') == 0 and r.get('to_port') == 65535) or r.get('protocol') == '-1') and r.get('cidr') == '0.0.0.0/0' for r in config.get('ingress_rules', []))
+remediation_text: Remove rules allowing unrestricted ingress traffic from 0.0.0.0/0 on all ports.
+aws_cli_fix: aws ec2 revoke-security-group-ingress --group-id <sg-id> --protocol all --cidr 0.0.0.0/0
+terraform_fix: "# Restrict ingress rules to explicit ports and trusted CIDR blocks only\nresource \"aws_security_group\" \"example\" {\n  ingress = []\n}\n"
+plain_title: Security group leaves every port wide open
+what_is_wrong: A security group rule allows unrestricted inbound traffic across all ports from the entire internet.
+why_it_matters: All services and listening ports on attached servers are directly exposed to attackers.
+fix_steps:
+- Open the Amazon EC2 console and choose Security Groups.
+- Select the security group and open the Inbound rules tab.
+- Click Edit inbound rules and find the All traffic rule with 0.0.0.0/0 source.
+- Click Delete on that rule and click Save rules.

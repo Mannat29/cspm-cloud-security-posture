@@ -1,0 +1,24 @@
+id: iam-access-keys-older-than-90-days
+title: IAM User Access Keys Older Than 90 Days
+category: weak controls
+severity: MEDIUM
+cis_id: "1.14"
+resource_type: iam_user
+condition: bool(config.get('has_keys_older_than_90_days') is True)
+remediation_text: Rotate IAM access keys every 90 days or fewer to reduce exposure risk.
+aws_cli_fix: aws iam update-access-key --user-name <username> --access-key-id <key-id> --status Inactive
+terraform_fix: |
+  resource "time_rotating" "key_rotation" {
+    rotation_days = 90
+  }
+  resource "aws_iam_access_key" "user_key" {
+    user = aws_iam_user.app_user.name
+  }
+plain_title: Access keys have not been rotated in 90 days
+what_is_wrong: One or more active access keys for this IAM user were created more than 90 days ago.
+why_it_matters: Long-lived unrotated access keys expand the window of opportunity for attackers if a credential is leaked.
+fix_steps:
+- Open the IAM console at https://console.aws.amazon.com/iam/.
+- Choose Users and select the affected IAM user.
+- Under Security credentials, generate a new access key and update downstream services.
+- Deactivate and delete the old access key.

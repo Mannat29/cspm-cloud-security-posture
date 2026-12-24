@@ -1,0 +1,20 @@
+id: iam-root-mfa-disabled
+title: Root account has no MFA
+plain_title: Root account is missing two-factor login
+what_is_wrong: Multi-factor authentication is not configured for the root user account.
+why_it_matters: A single compromised password allows complete and irreversible takeover of your entire AWS organization.
+category: excessive IAM
+severity: CRITICAL
+cis_id: '1.5'
+resource_type: iam_user
+condition: name == 'root' and not config.get('mfa_enabled', False)
+remediation_text: Enable Multi-Factor Authentication (MFA) on the AWS root account.
+fix_steps:
+- Sign in to the AWS Console as the root user.
+- Click your account name at top right and choose Security credentials.
+- In the Multi-factor authentication section, click Assign MFA.
+- Select an authenticator app, scan the QR code, and enter two consecutive codes.
+aws_cli_fix: aws iam enable-mfa-device --user-name root --serial-number <serial> --authentication-code1 <code> --authentication-code2 <code>
+terraform_fix: '# Root account MFA must be configured via AWS Console.
+
+  '

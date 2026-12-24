@@ -1,0 +1,21 @@
+id: ebs-default-encryption-disabled
+title: EBS Volume Default Encryption Disabled
+category: weak controls
+severity: HIGH
+cis_id: "2.2.1"
+resource_type: aws_account
+condition: bool(config.get('ebs_encryption_enabled') is False)
+remediation_text: Enable default EBS volume encryption for the account in this region.
+aws_cli_fix: aws ec2 enable-ebs-encryption-by-default
+terraform_fix: |
+  resource "aws_ebs_encryption_by_default" "enabled" {
+    enabled = true
+  }
+plain_title: EBS volume encryption is not enabled by default
+what_is_wrong: Default encryption for newly created EBS volumes is not turned on in this region.
+why_it_matters: Unencrypted volumes and snapshot backups expose sensitive data at rest to unauthorized disk access.
+fix_steps:
+- Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+- From the EC2 Dashboard, locate Account attributes.
+- Click Data protection and security, then Manage next to EBS encryption.
+- Check Always encrypt new EBS volumes and save changes.

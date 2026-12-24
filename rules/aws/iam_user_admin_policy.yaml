@@ -1,0 +1,18 @@
+id: iam-user-admin-policy
+title: IAM User Has Full Administrative Privileges
+plain_title: IAM user has full administrator permissions
+what_is_wrong: This IAM user has full administrator permissions assigned directly.
+why_it_matters: Overprivileged users increase the blast radius if their credentials are compromised.
+category: excessive IAM
+severity: HIGH
+cis_id: '1.16'
+resource_type: iam_user
+condition: name != 'root' and bool(config.get('has_admin_policy', False))
+remediation_text: Detach AdministratorAccess policy and apply least privilege permissions.
+fix_steps:
+- Open the IAM console and select Users.
+- Select the user and open the Permissions tab.
+- Locate AdministratorAccess policy or inline policy granting full rights.
+- Click Remove policy and attach only specific least-privilege job policies.
+aws_cli_fix: aws iam detach-user-policy --user-name <username> --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
+terraform_fix: "# Detach AdministratorAccess and attach least-privilege policy\nresource \"aws_iam_user_policy_attachment\" \"least_privilege\" {\n  user       = aws_iam_user.example.name\n  policy_arn = aws_iam_policy.least_privilege.arn\n}\n"

@@ -1,0 +1,24 @@
+id: s3-versioning-logging-disabled
+title: S3 Bucket Versioning and Access Logging Disabled
+category: weak controls
+severity: MEDIUM
+cis_id: "2.1.2"
+resource_type: s3_bucket
+condition: bool(config.get('versioning_enabled') is False or config.get('logging_enabled') is False)
+remediation_text: Enable S3 bucket versioning and configure server access logging.
+aws_cli_fix: aws s3api put-bucket-versioning --bucket <bucket-name> --versioning-configuration Status=Enabled
+terraform_fix: |
+  resource "aws_s3_bucket_versioning" "versioning" {
+    bucket = aws_s3_bucket.data.id
+    versioning_configuration {
+      status = "Enabled"
+    }
+  }
+plain_title: S3 versioning or access logging turned off
+what_is_wrong: The S3 bucket does not have object versioning and server access logging enabled.
+why_it_matters: Missing versioning leaves data vulnerable to permanent deletion; missing logging prevents tracking bucket access.
+fix_steps:
+- Open the Amazon S3 console at https://console.aws.amazon.com/s3/.
+- Select the bucket and open the Properties tab.
+- Under Bucket Versioning, click Edit and select Enable.
+- Under Server access logging, click Edit and choose a target log bucket.

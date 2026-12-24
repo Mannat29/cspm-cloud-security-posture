@@ -1,0 +1,19 @@
+id: azure-storage-public-access-allowed
+title: Storage Account Allows Public Blob Access
+category: exposed resources
+severity: CRITICAL
+cis_id: '3.7'
+resource_type: storage_account
+condition: config.get('allow_blob_public_access', False) is True
+remediation_text: Disable anonymous public read access to containers and blobs in the Azure Storage Account.
+aws_cli_fix: ''
+azure_cli_fix: az storage account update --name <storage_account_name> --resource-group <resource_group> --allow-blob-public-access false
+terraform_fix: "resource \"azurerm_storage_account\" \"example\" {\n  allow_nested_items_to_be_public = false\n}\n"
+plain_title: Storage account allows public blob access
+what_is_wrong: Public blob access is permitted on this storage account.
+why_it_matters: Anyone on the internet could access private files stored in public containers.
+fix_steps:
+- Open the Azure portal and navigate to Storage accounts.
+- Choose the storage account and click Configuration.
+- Set Allow Blob anonymous access to Disabled.
+- Click Save.

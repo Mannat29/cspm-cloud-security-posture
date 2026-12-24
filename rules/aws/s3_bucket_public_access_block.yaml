@@ -1,0 +1,18 @@
+id: s3-bucket-public-access-block
+title: S3 Bucket Public Access Block Not Enabled
+category: exposed resources
+severity: HIGH
+cis_id: 2.1.5
+resource_type: s3_bucket
+condition: not config.get('public_access_block_enabled', False)
+remediation_text: Enable Amazon S3 Block Public Access feature on the bucket.
+aws_cli_fix: aws s3api put-public-access-block --bucket <bucket-name> --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+terraform_fix: "resource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket                  = aws_s3_bucket.example.id\n  block_public_acls       = true\n  ignore_public_acls      = true\n  block_public_policy     = true\n  restrict_public_buckets = true\n}\n"
+plain_title: S3 bucket public access block is disabled
+what_is_wrong: The S3 bucket does not have Block Public Access settings fully enabled.
+why_it_matters: Misconfigured bucket policies or ACLs could accidentally expose private files to anyone on the internet.
+fix_steps:
+- Open the Amazon S3 console and click your bucket name.
+- Go to the Permissions tab.
+- In Block public access (bucket settings), click Edit.
+- Check Block all public access, click Save changes, and type confirm.

@@ -1,0 +1,24 @@
+id: ec2-imdsv1-enabled
+title: EC2 Instance Allows Insecure IMDSv1
+category: exposed resources
+severity: HIGH
+cis_id: "5.1"
+resource_type: ec2_instance
+condition: bool(config.get('imdsv2_required') is False or config.get('http_tokens') == 'optional')
+remediation_text: Enforce IMDSv2 by setting HttpTokens to required on the EC2 instance.
+aws_cli_fix: aws ec2 modify-instance-metadata-options --instance-id <instance-id> --http-tokens required --http-endpoint enabled
+terraform_fix: |
+  resource "aws_instance" "app" {
+    ami           = "ami-123456"
+    instance_type = "t3.micro"
+    metadata_options {
+      http_tokens = "required"
+    }
+  }
+plain_title: EC2 instance permits insecure metadata v1
+what_is_wrong: The EC2 instance allows HTTP requests to metadata service without requiring session tokens (IMDSv2).
+why_it_matters: IMDSv1 is vulnerable to SSRF attacks allowing unauthorized access to attached IAM instance credentials.
+fix_steps:
+- Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+- Select the instance, click Actions > Instance settings > Modify instance metadata options.
+- Under IMDSv2, select Required and save changes.

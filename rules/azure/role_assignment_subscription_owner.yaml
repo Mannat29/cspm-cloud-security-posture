@@ -1,0 +1,21 @@
+id: azure-role-assignment-subscription-owner
+title: Excessive Owner Role Assignment at Subscription Scope
+category: excessive IAM
+severity: CRITICAL
+cis_id: '1.21'
+resource_type: role_assignment
+condition: config.get('role_definition_name') == 'Owner' and config.get('scope_type') == 'subscription' and config.get('is_excessive', False)
+remediation_text: Audit and remove excessive Owner role assignments at subscription scope according to least privilege.
+aws_cli_fix: ''
+azure_cli_fix: az role assignment delete --assignee <principal_id> --role Owner --scope /subscriptions/<subscription_id>
+terraform_fix: '# Remove redundant azurerm_role_assignment with Owner role at subscription scope
+
+  '
+plain_title: User has full subscription owner permissions
+what_is_wrong: An individual account holds the Owner role at subscription scope.
+why_it_matters: Compromise of this account gives attackers complete control of all subscription resources.
+fix_steps:
+- Open the Azure portal and navigate to Subscriptions.
+- Select the subscription and choose Access control (IAM).
+- Click Role assignments and locate the user with Owner role.
+- Remove the assignment and grant least-privilege resource-level roles instead.

@@ -1,0 +1,18 @@
+id: rds-publicly-accessible
+title: RDS DB Instance Is Publicly Accessible
+category: exposed resources
+severity: CRITICAL
+cis_id: 2.3.1
+resource_type: rds_instance
+condition: bool(config.get('publicly_accessible', False))
+remediation_text: Disable public accessibility on the RDS DB instance.
+aws_cli_fix: aws rds modify-db-instance --db-instance-identifier <db-id> --no-publicly-accessible --apply-immediately
+terraform_fix: "resource \"aws_db_instance\" \"example\" {\n  publicly_accessible = false\n}\n"
+plain_title: Database is directly exposed to the internet
+what_is_wrong: The RDS database instance has a public IP address accessible from the internet.
+why_it_matters: Exposed databases are constantly targeted by automated brute force and vulnerability scan attacks.
+fix_steps:
+- Open the Amazon RDS console and choose Databases.
+- Select the database instance and click Modify.
+- In the Connectivity section, set Public access to Not publicly accessible.
+- Click Continue and select Apply immediately.
